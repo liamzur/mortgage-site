@@ -15,13 +15,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = '10'
 SKIP = {'card.html'}                       # כרטיס הביקור הדיגיטלי — בלי תפריט אתר
 # עמודים שהתפריט הישן שלהם היה "דביק" (חלק מזרימת העמוד) — צריכים מרווח מתחת לבר הקבוע
-SPACER = {'calculator.html', 'michzur.html', 'kama-ole-yoetz-mashkanta.html', 'checklist-pgisha-babank.html', 'odot.html', 'blog/mashkanta-binyan-atzmit.html', 'blog/yoetz-mashkanta.html'}
+SPACER = {'calculator.html', 'michzur.html', 'kama-ole-yoetz-mashkanta.html', 'checklist-pgisha-babank.html', 'odot.html', 'blog/mashkanta-binyan-atzmit.html', 'blog/yoetz-mashkanta.html', 'mechashev-zakaut.html'}
 
 MAIN = [('/#services', 'שירותים'), ('/#why', 'למה אני'), ('/#process', 'תהליך'),
         ('/#testimonials', 'לקוחות'), ('/blog/', 'בלוג'), ('/faq.html', 'שאלות נפוצות')]
 TOOLS = [('/michzur.html', 'בדיקת מחזור', '5 שאלות, 30 שניות: כדאי לך למחזר?', True),
          ('/checklist-pgisha-babank.html', "צ'קליסט לפגישה בבנק", 'מה להביא, מה לשאול ועל מה לא לחתום', True),
          ('/calculator.html', 'מחשבון משכנתא', 'החזר חודשי וסך הריבית לפי סכום ושנים', False),
+         ('/mechashev-zakaut.html', 'מחשבון זכאות', 'כמה נקודות וכמה הלוואה ממשרד השיכון', True),
          ('/glossary.html', 'מילון מונחים', 'כל מושגי המשכנתא בשפה פשוטה', False),
          ('/doch-yitra-siluk-mashkanta.html', 'דוח יתרה לסילוק', 'איך מוציאים דוח יתרה מכל בנק — מדריך מלא', False),
          ('/ichud-halvaot.html', 'סימולטור איחוד הלוואות', 'כמה אפשר להפחית בהחזר החודשי? בדיקה מהירה', True)]

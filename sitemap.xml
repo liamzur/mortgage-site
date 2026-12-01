@@ -104,7 +104,7 @@
     </url>
     <url>
         <loc>https://liamzur.co.il/blog/mashkanta-zugot-tzeirim.html</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -275,5 +275,17 @@
         <lastmod>2025-03-22</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
+    </url>
+    <url>
+        <loc>https://liamzur.co.il/mechashev-zakaut.html</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://liamzur.co.il/blog/halvaat-zakaut.html</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>
 </urlset>
