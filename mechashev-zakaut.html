@@ -353,7 +353,9 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:40px 6
 .zk-bar{height:8px;border-radius:999px;background:var(--dark2);overflow:hidden;}
 .zk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8963E,#E3C878);border-radius:999px;transition:width .35s;}
 .zk-note{color:var(--white-dim);font-size:.93rem;line-height:1.7;margin:0;}
-.zk-break td:last-child{text-align:left;font-variant-numeric:tabular-nums;color:var(--white);}
+.zk-break td:last-child,.zk-break th:last-child{text-align:left;}
+.zk-break td:last-child{font-variant-numeric:tabular-nums;color:var(--white);font-weight:700;}
+.zk-break td:nth-child(2){color:var(--white-dim);font-variant-numeric:tabular-nums;}
 .zk-sum{margin-top:18px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.25);border-radius:14px;padding:18px 20px;display:grid;gap:10px;}
 .zk-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;color:var(--white-dim);}
 .zk-row span{flex:1;min-width:0;}
@@ -542,9 +544,10 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:40px 6
 
     <table class="pg-table zk-break">
       <tbody>
-        <tr><td>שנות נישואין</td><td id="zkPMar">0</td></tr>
-        <tr><td>ילדים</td><td id="zkPKids">0</td></tr>
-        <tr><td>אחים ואחיות</td><td id="zkPSib">0</td></tr>
+        <tr><th>על מה</th><th>מה מילאתם</th><th>נקודות</th></tr>
+        <tr><td id="zkLMar">שנות נישואין</td><td id="zkIMar">0</td><td id="zkPMar">0</td></tr>
+        <tr><td>ילדים</td><td id="zkIKids">0</td><td id="zkPKids">0</td></tr>
+        <tr><td>אחים ואחיות (של שניכם)</td><td id="zkISib">0</td><td id="zkPSib">0</td></tr>
       </tbody>
     </table>
 
@@ -731,7 +734,13 @@ function declineCookies(){localStorage.setItem('cookieConsent','declined');docum
     var area=$('zkArea').checked,ra=num('zkResA'),rb=num('zkResB');
     var pm=marPts(y),pk=kidPts(k),ps=sibPts(a)+sibPts(b),pts=pm+pk+ps;
     $('zkPts').textContent=pts.toLocaleString('he-IL'); $('zkLivePts').textContent=pts.toLocaleString('he-IL');
-    $('zkPMar').textContent=pm; $('zkPKids').textContent=pk; $('zkPSib').textContent=ps;
+    function pl(n,one,many){return n===1?one:n+' '+many;}
+    var reg=status==='registered';
+    $('zkLMar').textContent=status==='partners'?'שנים של משק בית משותף':(reg?'רישום לנישואין':'שנות נישואין');
+    $('zkIMar').textContent=reg?'נרשמתם':pl(y,'שנה אחת','שנים');
+    $('zkIKids').textContent=k===0?'אין':pl(k,'ילד אחד','ילדים');
+    $('zkISib').textContent=a+' + '+b;
+    $('zkPMar').textContent=pm.toLocaleString('he-IL')+' נק\''; $('zkPKids').textContent=pk.toLocaleString('he-IL')+' נק\''; $('zkPSib').textContent=ps.toLocaleString('he-IL')+' נק\'';
     $('zkBar').style.width=Math.min(100,pts/2200*100)+'%';
     var eff=area?Math.max(pts,1500):pts, br=bracket(eff), box=$('zkSumBox');
     var note='', resNote='';
