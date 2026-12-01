@@ -335,6 +335,14 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:40px 6
 .zk-step input{flex:1;min-width:0;text-align:center;background:transparent;border:none;color:var(--white);font:700 1.15rem 'Heebo',sans-serif;padding:10px 0;-moz-appearance:textfield;}
 .zk-step input::-webkit-outer-spin-button,.zk-step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .zk-step:focus-within{border-color:var(--gold);}
+.zk-in{width:100%;max-width:220px;background:var(--dark2);border:1px solid var(--border);border-radius:12px;color:var(--white);font:700 1.15rem 'Heebo',sans-serif;padding:11px 14px;text-align:center;}
+.zk-in::placeholder{color:var(--white-faint);font-weight:400;font-size:.95rem;}
+.zk-in:focus{outline:none;border-color:var(--gold);}
+.zk-live{position:sticky;bottom:16px;z-index:5;display:flex;align-items:center;gap:14px;margin-top:24px;padding:12px 18px;border-radius:999px;background:var(--dark);border:1px solid rgba(201,168,76,.45);box-shadow:0 8px 24px rgba(0,0,0,.35);color:var(--white-dim)!important;text-decoration:none!important;font-size:.95rem;}
+.zk-live b{color:var(--gold);font-size:1.15rem;font-variant-numeric:tabular-nums;}
+.zk-live-sum{font-weight:800;color:var(--white);font-size:1.1rem;font-variant-numeric:tabular-nums;}
+.zk-live-go{margin-inline-start:auto;color:var(--gold);font-size:.85rem;font-weight:700;white-space:nowrap;}
+@media(max-width:768px){.zk-live{bottom:calc(88px + env(safe-area-inset-bottom,0px));}.zk-in{max-width:none;}}
 .zk-check{display:flex;gap:10px;align-items:flex-start;font-weight:500!important;cursor:pointer;}
 .zk-check input{width:20px;height:20px;accent-color:#C9A84C;margin-top:3px;flex:0 0 auto;}
 .zk-result h2 span{color:var(--gold);}
@@ -473,35 +481,35 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:40px 6
 
       <div class="zk-field" id="zkYearsWrap">
         <label for="zkYears" id="zkYearsLbl">שנות נישואין מלאות</label>
-        <div class="zk-step"><button type="button" data-step="-1" data-for="zkYears" aria-label="פחות">−</button><input id="zkYears" type="number" inputmode="numeric" min="0" max="40" value="2"><button type="button" data-step="1" data-for="zkYears" aria-label="יותר">+</button></div>
+        <input class="zk-in" id="zkYears" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="למשל 3">
       </div>
 
       <div class="zk-field">
         <label for="zkKids">מספר ילדים</label>
-        <div class="zk-step"><button type="button" data-step="-1" data-for="zkKids" aria-label="פחות">−</button><input id="zkKids" type="number" inputmode="numeric" min="0" max="15" value="1"><button type="button" data-step="1" data-for="zkKids" aria-label="יותר">+</button></div>
+        <div class="zk-step"><button type="button" data-step="-1" data-for="zkKids" aria-label="פחות">−</button><input id="zkKids" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="0"><button type="button" data-step="1" data-for="zkKids" aria-label="יותר">+</button></div>
         <small>עד גיל 21 שגרים איתכם. היריון משבוע 24 נספר כילד.</small>
       </div>
 
       <div class="zk-field">
         <label for="zkSibA">אחים ואחיות של בן/בת הזוג הראשון/ה</label>
-        <div class="zk-step"><button type="button" data-step="-1" data-for="zkSibA" aria-label="פחות">−</button><input id="zkSibA" type="number" inputmode="numeric" min="0" max="20" value="3"><button type="button" data-step="1" data-for="zkSibA" aria-label="יותר">+</button></div>
+        <div class="zk-step"><button type="button" data-step="-1" data-for="zkSibA" aria-label="פחות">−</button><input id="zkSibA" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="0"><button type="button" data-step="1" data-for="zkSibA" aria-label="יותר">+</button></div>
       </div>
 
       <div class="zk-field">
         <label for="zkSibB">אחים ואחיות של בן/בת הזוג השני/ה</label>
-        <div class="zk-step"><button type="button" data-step="-1" data-for="zkSibB" aria-label="פחות">−</button><input id="zkSibB" type="number" inputmode="numeric" min="0" max="20" value="3"><button type="button" data-step="1" data-for="zkSibB" aria-label="יותר">+</button></div>
+        <div class="zk-step"><button type="button" data-step="-1" data-for="zkSibB" aria-label="פחות">−</button><input id="zkSibB" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="0"><button type="button" data-step="1" data-for="zkSibB" aria-label="יותר">+</button></div>
         <small>רק אחים שהם אזרחי ישראל ותושבי הארץ.</small>
       </div>
 
       <div class="zk-field">
         <label for="zkSrvA">חודשי שירות צבאי או לאומי: בן/בת זוג ראשון/ה</label>
-        <div class="zk-step"><button type="button" data-step="-6" data-for="zkSrvA" aria-label="פחות">−</button><input id="zkSrvA" type="number" inputmode="numeric" min="0" max="60" value="36"><button type="button" data-step="6" data-for="zkSrvA" aria-label="יותר">+</button></div>
+        <input class="zk-in" id="zkSrvA" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="למשל 36">
       </div>
 
       <div class="zk-field">
         <label for="zkSrvB">חודשי שירות צבאי או לאומי: בן/בת זוג שני/ה</label>
-        <div class="zk-step"><button type="button" data-step="-6" data-for="zkSrvB" aria-label="פחות">−</button><input id="zkSrvB" type="number" inputmode="numeric" min="0" max="60" value="24"><button type="button" data-step="6" data-for="zkSrvB" aria-label="יותר">+</button></div>
-        <small>שירות חובה או שירות לאומי מלא. שירות אזרחי נספר עד 12 חודשים.</small>
+        <input class="zk-in" id="zkSrvB" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="למשל 24">
+        <small>שירות חובה או שירות לאומי מלא. נספרים עד 36 חודשים לכל אחד, ושירות אזרחי עד 12.</small>
       </div>
 
       <div class="zk-field zk-wide">
@@ -510,15 +518,17 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:40px 6
 
       <div class="zk-field">
         <label for="zkResA">ימי מילואים: בן/בת זוג ראשון/ה</label>
-        <div class="zk-step"><button type="button" data-step="-15" data-for="zkResA" aria-label="פחות">−</button><input id="zkResA" type="number" inputmode="numeric" min="0" max="2000" value="0"><button type="button" data-step="15" data-for="zkResA" aria-label="יותר">+</button></div>
+        <input class="zk-in" id="zkResA" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="אם אין, השאירו ריק">
       </div>
 
       <div class="zk-field">
         <label for="zkResB">ימי מילואים: בן/בת זוג שני/ה</label>
-        <div class="zk-step"><button type="button" data-step="-15" data-for="zkResB" aria-label="פחות">−</button><input id="zkResB" type="number" inputmode="numeric" min="0" max="2000" value="0"><button type="button" data-step="15" data-for="zkResB" aria-label="יותר">+</button></div>
+        <input class="zk-in" id="zkResB" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="אם אין, השאירו ריק">
         <small>רק למי שיש אישור משרת מילואים פעיל: 6 שנים לפחות, ובכל אחת מהן 10 ימים לפחות.</small>
       </div>
     </div>
+
+    <a class="zk-live" href="#zkResTitle" id="zkLive" aria-hidden="true"><span><b id="zkLivePts">0</b> נקודות</span><span class="zk-live-sum" id="zkLiveSum">₪0</span><span class="zk-live-go">לפירוט ↓</span></a>
   </section>
 
   <section class="ui-card zk-result" aria-live="polite" aria-labelledby="zkResTitle">
@@ -589,7 +599,7 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:40px 6
       <tr><td>2,100–2,199</td><td>150,720 ₪</td><td>1,507 ₪</td></tr>
       <tr><td>2,200 ומעלה</td><td>161,665 ₪</td><td>1,617 ₪</td></tr>
     </tbody></table>
-    <p class="zk-fine">מקור: <a href="https://www.gov.il/he/pages/old_and_new_family_mortgage" target="_blank" rel="noopener">משרד הבינוי והשיכון, סיוע במשכנתא למשפחות ותיקות ולזוגות צעירים</a> ו<a href="https://www.gov.il/he/pages/mortgage_security_service" target="_blank" rel="noopener">תוספת משכנתא בגין שירות</a>. מילואים פעילים: 0.5% מההלוואה הבסיסית על כל 15 ימי מילואים, לפחות 2% ועד 10% לכל בן זוג. מי שקונה באזור עדיפות לאומית א' מקבל לפחות את הסכום של 1,500 נקודות. מתחת ל-599 נקודות אין הלוואה לפי הניקוד, ויש רק תוספות לפי היישוב.</p>
+    <p class="zk-fine">מקור: <a href="https://www.gov.il/he/pages/old_and_new_family_mortgage" target="_blank" rel="noopener">משרד הבינוי והשיכון, סיוע במשכנתא למשפחות ותיקות ולזוגות צעירים</a> ו<a href="https://www.gov.il/he/pages/mortgage_security_service" target="_blank" rel="noopener">תוספת משכנתא בגין שירות</a>. שירות חובה או לאומי נספר עד 36 חודשים לכל בן זוג. מילואים פעילים: 0.5% מההלוואה הבסיסית על כל 15 ימי מילואים, לפחות 2% ועד 10% לכל בן זוג. מי שקונה באזור עדיפות לאומית א' מקבל לפחות את הסכום של 1,500 נקודות. מתחת ל-599 נקודות אין הלוואה לפי הניקוד, ויש רק תוספות לפי היישוב.</p>
   </section>
 
   <section class="pg-sec">
@@ -702,58 +712,69 @@ function declineCookies(){localStorage.setItem('cookieConsent','declined');docum
 </script>
 <script>
 (function(){
-  // מקור: gov.il/he/pages/old_and_new_family_mortgage (עדכון 30.03.2026), gov.il/he/pages/mortgage_security_service
+  // מקור: gov.il/he/pages/old_and_new_family_mortgage (עדכון 30.03.2026), gov.il/he/pages/mortgage_security_service, gov.il/he/pages/mortgage_guide
+  // נבדק מול המחשבון הרשמי (calcurate.co.il): שירות נספר עד 36 חודשים לכל בן זוג
   var MAR=[30,250,300,350,400,450], KIDS=[0,350,500,650,800,900,1000], SIB=[0,50,100,150,400,600,650];
   var BR=[[599,54240,542],[1000,62400,624],[1400,74350,743],[1500,85250,852],[1600,96190,962],[1700,107090,1071],[1800,117985,1180],[1900,128930,1290],[2000,139825,1399],[2100,150720,1507],[2200,161665,1617]];
-  var status='married';
+  var LIM={zkYears:60,zkKids:20,zkSibA:20,zkSibB:20,zkSrvA:36,zkSrvB:36,zkResA:3000,zkResB:3000};
+  var status='married', touched=false;
   function $(id){return document.getElementById(id);}
-  function num(id){var el=$(id),v=parseInt(el.value,10),mn=+el.min,mx=+el.max;if(isNaN(v))v=0;v=Math.max(mn,Math.min(mx,v));return v;}
+  function num(id){var v=parseInt(String($(id).value).replace(/\D/g,''),10);if(isNaN(v))v=0;return Math.min(v,LIM[id]);}
   function marPts(y){if(status==='registered')return 30;return y<=5?MAR[y]:450+(y-5)*50;}
   function kidPts(k){return k<=6?KIDS[k]:1000+(k-6)*100;}
   function sibPts(s){return s<=6?SIB[s]:650+(s-6)*50;}
   function bracket(p){var b=null;for(var i=0;i<BR.length;i++){if(p>=BR[i][0])b=BR[i];}return b;}
   function ils(n){return '₪'+Math.round(n).toLocaleString('he-IL');}
+  function rp(d){return d>0?Math.min(10,Math.max(2,Math.floor(d/15)*0.5)):0;}
   function calc(){
     var y=num('zkYears'),k=num('zkKids'),a=num('zkSibA'),b=num('zkSibB'),sa=num('zkSrvA'),sb=num('zkSrvB');
     var area=$('zkArea').checked,ra=num('zkResA'),rb=num('zkResB');
     var pm=marPts(y),pk=kidPts(k),ps=sibPts(a)+sibPts(b),pts=pm+pk+ps;
-    $('zkPts').textContent=pts.toLocaleString('he-IL');
+    $('zkPts').textContent=pts.toLocaleString('he-IL'); $('zkLivePts').textContent=pts.toLocaleString('he-IL');
     $('zkPMar').textContent=pm; $('zkPKids').textContent=pk; $('zkPSib').textContent=ps;
     $('zkBar').style.width=Math.min(100,pts/2200*100)+'%';
     var eff=area?Math.max(pts,1500):pts, br=bracket(eff), box=$('zkSumBox');
     var note='', resNote='';
     if(!br){
       box.classList.add('zk-off');
-      $('zkBase').textContent=ils(0);$('zkSrv').textContent=ils(0);$('zkRes').textContent=ils(0);$('zkTotal').textContent=ils(0);$('zkPay').textContent=ils(0);
-      note='חסרות '+(599-pts)+' נקודות כדי להגיע ל-599, המינימום להלוואה לפי הניקוד. ילד, שנת נישואין נוספת או קנייה באזור עדיפות לאומית א\' יכולים לשנות את התמונה.';
-      resNote='גם בלי הלוואה לפי הניקוד, ייתכנו תוספות לפי היישוב שבו קונים.';
+      ['zkBase','zkSrv','zkRes','zkTotal','zkPay'].forEach(function(id){$(id).textContent=ils(0);});
+      $('zkLiveSum').textContent='אין הלוואה לפי הניקוד';
+      note=touched?'חסרות '+(599-pts).toLocaleString('he-IL')+' נקודות כדי להגיע ל-599, המינימום להלוואה לפי הניקוד. ילד, שנת נישואין נוספת או קנייה באזור עדיפות לאומית א\' יכולים לשנות את התמונה.':'מלאו את הפרטים למעלה, והתוצאה תתעדכן תוך כדי.';
+      resNote=touched?'גם בלי הלוואה לפי הניקוד, ייתכנו תוספות לפי היישוב שבו קונים.':'';
     } else {
       box.classList.remove('zk-off');
-      function rp(d){return d>0?Math.min(10,Math.max(2,Math.floor(d/15)*0.5)):0;} var resPct=rp(ra)+rp(rb), srvPct=sa+sb; var cap=65; if(srvPct+resPct>cap){var over=srvPct+resPct-cap; if(resPct>=over){resPct-=over;}else{srvPct-=(over-resPct);resPct=0;}} var srv=Math.round(srvPct*br[2]), resv=Math.round(br[1]*resPct/100), total=br[1]+srv+resv;
+      var srvPct=sa+sb, resPct=Math.min(rp(ra)+rp(rb),Math.max(0,65-srvPct));
+      var srv=srvPct*br[2], resv=Math.round(br[1]*resPct/100), total=br[1]+srv+resv;
       var r=0.03/12,n=360,pay=total*r/(1-Math.pow(1+r,-n));
       $('zkBase').textContent=ils(br[1]);$('zkSrv').textContent=ils(srv);$('zkRes').textContent=ils(resv);$('zkTotal').textContent=ils(total);$('zkPay').textContent=ils(pay);
-      note=(area&&pts<1500)?'צברתם '+pts.toLocaleString('he-IL')+' נקודות, ובאזור עדיפות לאומית א\' מקבלים את הסכום של 1,500 נקודות.':'אתם בקבוצת הניקוד '+(br[0]<2200?br[0].toLocaleString('he-IL')+'–'+((BR[BR.indexOf(br)+1][0])-1).toLocaleString('he-IL'):'2,200 ומעלה')+'.';
+      $('zkLiveSum').textContent=ils(total);
+      note=(area&&pts<1500)?'צברתם '+pts.toLocaleString('he-IL')+' נקודות, ובאזור עדיפות לאומית א\' מקבלים את הסכום של 1,500 נקודות.':'אתם בקבוצת הניקוד '+(br[0]<2200?br[0].toLocaleString('he-IL')+'–'+(BR[BR.indexOf(br)+1][0]-1).toLocaleString('he-IL'):'2,200 ומעלה')+'.';
       var nx=null;for(var i=0;i<BR.length;i++){if(BR[i][0]>eff){nx=BR[i];break;}}
-      if(nx)note+=' עוד '+(nx[0]-eff)+' נקודות ותעברו לקבוצה הבאה, עם הלוואה בסיסית של '+ils(nx[1])+'.';
-      if(sa+sb+rp(ra)+rp(rb)>65)resNote='התוספות על שירות ומילואים יחד מוגבלות ל-65% מההלוואה הבסיסית, והחישוב כבר לוקח את זה בחשבון.';
+      if(nx)note+=' עוד '+(nx[0]-eff).toLocaleString('he-IL')+' נקודות ותעברו לקבוצה הבאה, עם הלוואה בסיסית של '+ils(nx[1])+'.';
+      if(rp(ra)+rp(rb)>resPct)resNote='התוספות על שירות ומילואים יחד מוגבלות ל-65% מההלוואה הבסיסית, ולכן תוספת המילואים קטנה יותר.';
     }
     $('zkPtsNote').textContent=note; $('zkResNote').textContent=resNote;
     var msg='היי ליאם, בדקתי במחשבון הזכאות באתר: '+pts+' נקודות, הלוואת זכאות משוערת של '+$('zkTotal').textContent+'. אשמח לבדוק אם כדאי לנו לשלב אותה במשכנתא.';
     $('zkWa').href='https://wa.me/972523434916?text='+encodeURIComponent(msg);
   }
+  function upd(){touched=true;calc();}
   document.querySelectorAll('[data-status]').forEach(function(btn){
     btn.addEventListener('click',function(){
       status=btn.getAttribute('data-status');
       document.querySelectorAll('[data-status]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
       $('zkYearsWrap').style.display=status==='registered'?'none':'';
       $('zkYearsLbl').textContent=status==='partners'?'שנים של משק בית משותף':'שנות נישואין מלאות';
-      calc();
+      upd();
     });
   });
   document.querySelectorAll('[data-step]').forEach(function(btn){
-    btn.addEventListener('click',function(){var el=$(btn.getAttribute('data-for'));el.value=Math.max(+el.min,Math.min(+el.max,(parseInt(el.value,10)||0)+(+btn.getAttribute('data-step'))));calc();});
+    btn.addEventListener('click',function(){var id=btn.getAttribute('data-for'),el=$(id);el.value=Math.max(0,Math.min(LIM[id],num(id)+(+btn.getAttribute('data-step'))));upd();});
   });
-  ['zkYears','zkKids','zkSibA','zkSibB','zkSrvA','zkSrvB','zkResA','zkResB','zkArea'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+  Object.keys(LIM).forEach(function(id){
+    var el=$(id);
+    ['input','change','keyup'].forEach(function(ev){el.addEventListener(ev,function(){var c=el.value.replace(/\D/g,'');if(c!==el.value)el.value=c;upd();});});
+  });
+  $('zkArea').addEventListener('change',upd);
   $('zkWa').addEventListener('click',function(){if(window.gtag)gtag('event','zakaut_calc_whatsapp',{event_category:'tool'});});
   calc();
 })();
