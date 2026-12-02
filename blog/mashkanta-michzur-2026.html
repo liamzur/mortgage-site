@@ -4,7 +4,7 @@
 <!-- Google tag (gtag.js) -->
 <script>
   /* Google Analytics נטען אחרי שהדף מוצג, כדי שלא יאט את הטעינה */
-  window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
+  window.addEventListener('load',function(){var go=function(){try{if(localStorage.getItem('cookieConsent')==='declined')return;}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
 </script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -34,7 +34,7 @@
   <link rel="canonical" href="https://liamzur.co.il/blog/mashkanta-michzur-2026.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
   <style>
     :root{--gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#8B6914;--black:#080808;--black-soft:#111111;--black-card:#151515;--black-border:#222222;--white:#F5F0E8;--white-dim:#B0A89A;}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -429,9 +429,9 @@
 <meta name="twitter:title" content="מחזור משכנתא 2026: מתי כדאי, כמה עולה ואיך עושים | ליאם צור">
 <meta name="twitter:description" content="מחזור משכנתא בשפה פשוטה: מה זה, מתי כדאי למחזר, אילו עמלות פירעון מוקדם יש, כמה אפשר לחסוך ואיך עושים את זה שלב אחרי שלב. מדריך מעודכן ל-2026.">
 <meta name="twitter:image" content="https://liamzur.co.il/card-photo-1.jpg">
-  <link rel="stylesheet" href="/site-nav.css?v=10">
-  <script src="/site-nav.js?v=10" defer></script>
-  <link rel="stylesheet" href="/site-theme.css?v=10">
+  <link rel="stylesheet" href="/site-nav.css?v=11">
+  <script src="/site-nav.js?v=11" defer></script>
+  <link rel="stylesheet" href="/site-theme.css?v=11">
 </head>
 <body>
 
@@ -713,6 +713,7 @@
   <aside class="lz-more" aria-label="כלים ומדריכים להמשך">
     <p class="lz-more-title">כלים ומדריכים להמשך</p>
     <ul>
+      <li><a href="/blog/mashkanta-lekol-matara.html">משכנתא לכל מטרה</a>: כמה אפשר לקבל בשעבוד הדירה ומתי זה משתלם</li>
       <li><a href="/faq.html">שאלות נפוצות על משכנתא</a>: 29 שאלות ותשובות לפי נושאים</li>
       <li><a href="/blog/kama-mashkanta-efshar-lekabel.html">כמה משכנתא אפשר לקבל</a>: שני התנאים שקובעים את הסכום, עם טבלה לפי הכנסה</li>
     </ul>

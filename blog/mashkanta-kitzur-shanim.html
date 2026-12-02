@@ -4,7 +4,7 @@
 <!-- Google tag (gtag.js) -->
 <script>
   /* Google Analytics נטען אחרי שהדף מוצג, כדי שלא יאט את הטעינה */
-  window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
+  window.addEventListener('load',function(){var go=function(){try{if(localStorage.getItem('cookieConsent')==='declined')return;}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
 </script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -61,7 +61,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
 
   <style>
     :root{--gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#8B6914;--black:#080808;--black-soft:#111111;--black-card:#151515;--black-border:#222222;--white:#F5F0E8;--white-dim:#B0A89A;}
@@ -347,9 +347,9 @@
 <meta name="twitter:title" content="לקצר שנים במשכנתא בלי להגדיל את ההחזר — איך זה עובד? | ליאם צור">
 <meta name="twitter:description" content="אפשר לקצר 5 שנים מהמשכנתא ולשלם רק כמה מאות שקלים יותר בחודש, ולחסוך מאות אלפי שקלים בריבית. דוגמה במספרים, שלוש דרכים לקצר ומתי לא כדאי לעשות את זה.">
 <meta name="twitter:image" content="https://liamzur.co.il/card-photo-1.jpg">
-  <link rel="stylesheet" href="/site-nav.css?v=10">
-  <script src="/site-nav.js?v=10" defer></script>
-  <link rel="stylesheet" href="/site-theme.css?v=10">
+  <link rel="stylesheet" href="/site-nav.css?v=11">
+  <script src="/site-nav.js?v=11" defer></script>
+  <link rel="stylesheet" href="/site-theme.css?v=11">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה מוסיף להחזר קיצור של חמש שנים?", "acceptedAnswer": {"@type": "Answer", "text": "במשכנתא של 1,500,000 ₪ בריבית 5.5%, מעבר מ-30 שנה ל-25 שנה מוסיף כ-694 ₪ להחזר החודשי וחוסך כ-303,000 ₪ בריבית לאורך התקופה."}}, {"@type": "Question", "name": "איך מקצרים משכנתא קיימת?", "acceptedAnswer": {"@type": "Answer", "text": "יש שתי דרכים עיקריות: פירעון חלקי שבו בוחרים לקצר את התקופה במקום להקטין את ההחזר, או מחזור של המשכנתא לתקופה קצרה יותר."}}, {"@type": "Question", "name": "יש עמלה על פירעון חלקי?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי במסלול. במסלול הפריים אין בדרך כלל עמלה על הפרשי ריבית. בריבית קבועה יכולה להיות עמלת פירעון מוקדם, ולכן בודקים אותה לפני שפורעים."}}, {"@type": "Question", "name": "מתי לא כדאי לקצר את התקופה?", "acceptedAnswer": {"@type": "Answer", "text": "כשההכנסה לא יציבה, כשיש הלוואות אחרות בריבית גבוהה יותר שכדאי לסגור קודם, או כשאין לכם כרית ביטחון נזילה. במצבים כאלה גמישות בהחזר החודשי חשובה יותר."}}]}
 </script>

@@ -9,7 +9,7 @@
 <!-- Google tag (gtag.js) -->
 <script>
   /* Google Analytics נטען אחרי שהדף מוצג, כדי שלא יאט את הטעינה */
-  window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
+  window.addEventListener('load',function(){var go=function(){try{if(localStorage.getItem('cookieConsent')==='declined')return;}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
 </script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -61,7 +61,7 @@ function svcGo(n){
 <title>ליאם צור | יועץ משכנתאות מורשה | ייעוץ משכנתאות מקצועי בישראל</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 
   :root {
@@ -247,6 +247,7 @@ function svcGo(n){
     z-index: 3;
   }
 
+  .hero-photo-wrap picture { display: contents; }
   .hero-photo {
     width: 100%;
     max-width: 460px;
@@ -1066,9 +1067,9 @@ function svcGo(n){
 <meta name="twitter:title" content="ליאם צור | יועץ משכנתאות מורשה | ייעוץ משכנתאות מקצועי בישראל">
 <meta name="twitter:description" content="ליאם צור - יועץ משכנתאות מורשה עם 3 שנות ניסיון. ייעוץ משכנתאות מקצועי לרכישת דירה, מחזור משכנתא ואיחוד הלוואות. קבלו ייעוץ ראשוני חינם עוד היום.">
 <meta name="twitter:image" content="https://liamzur.co.il/card-photo-1.jpg">
-  <link rel="stylesheet" href="/site-nav.css?v=10">
-  <script src="/site-nav.js?v=10" defer></script>
-  <link rel="stylesheet" href="/site-theme.css?v=10">
+  <link rel="stylesheet" href="/site-nav.css?v=11">
+  <script src="/site-nav.js?v=11" defer></script>
+  <link rel="stylesheet" href="/site-theme.css?v=11">
 </head>
 <body>
 
@@ -1207,7 +1208,7 @@ function svcGo(n){
     <!-- PHOTO SIDE -->
     <div class="hero-photo-wrap">
       <div class="hero-photo-glow"></div>
-      <img class="hero-photo" src="card-photo-1.jpg" alt="ליאם צור, יועץ משכנתאות מורשה" width="805" height="1024" fetchpriority="high" decoding="async">
+      <picture><source srcset="card-photo-1.avif" type="image/avif"><img class="hero-photo" src="card-photo-1.jpg" alt="ליאם צור, יועץ משכנתאות מורשה" width="805" height="1024" fetchpriority="high" decoding="async"></picture>
     </div>
   </div>
 </section>
@@ -1913,6 +1914,11 @@ function svcGo(n){
     <h2 class="section-title reveal">מדריכים ומאמרים<br><span style="color:var(--gold);font-style:italic;">בנושא משכנתאות</span></h2>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1200px;margin:0 auto;">
+    <a href="/blog/mashkanta-lekol-matara.html" style="background:var(--black-card);border:1px solid var(--black-border);border-radius:16px;padding:32px;text-decoration:none;transition:all 0.3s;display:block;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--black-border)'">
+      <div style="font-size:0.75rem;color:var(--gold);letter-spacing:2px;margin-bottom:12px;">מדריך</div>
+      <h3 style="color:var(--white);font-family:'Heebo',serif;font-size:1.3rem;margin-bottom:12px;">משכנתא לכל מטרה: כמה אפשר לקבל</h3>
+      <p style="color:var(--white-dim);font-size:0.9rem;line-height:1.7;">התקרות של בנק ישראל, השוואה מול הלוואה רגילה ואיך מאחדים הלוואות נכון.</p>
+    </a>
     <a href="/blog/halvaat-zakaut.html" style="background:var(--black-card);border:1px solid var(--black-border);border-radius:16px;padding:32px;text-decoration:none;transition:all 0.3s;display:block;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--black-border)'">
       <div style="font-size:0.75rem;color:var(--gold);letter-spacing:2px;margin-bottom:12px;">מדריך + מחשבון</div>
       <h3 style="color:var(--white);font-family:'Heebo',serif;font-size:1.3rem;margin-bottom:12px;">הלוואת זכאות: כמה נקודות וכמה כסף</h3>

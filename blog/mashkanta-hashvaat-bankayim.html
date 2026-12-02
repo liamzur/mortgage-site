@@ -4,7 +4,7 @@
 <!-- Google tag (gtag.js) -->
 <script>
   /* Google Analytics נטען אחרי שהדף מוצג, כדי שלא יאט את הטעינה */
-  window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
+  window.addEventListener('load',function(){var go=function(){try{if(localStorage.getItem('cookieConsent')==='declined')return;}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
 </script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>השוואת בנקים למשכנתא: עשרות אלפי שקלים הפרש | ליאם צור</title>
+  <title>השוואת בנקים למשכנתא 2026: איך משווים הצעות ומה ההפרש | ליאם צור</title>
   <meta name="description" content="אותה משכנתא בדיוק יכולה לעלות עשרות אלפי שקלים יותר בבנק אחד מאשר באחר. דוגמה במספרים, מה משווים בין ההצעות ואיך משתמשים בסלים האחידים כדי להשוות נכון." />
   <link rel="canonical" href="https://liamzur.co.il/blog/mashkanta-hashvaat-bankayim.html" />
 
@@ -42,12 +42,12 @@
     "@type": "WebPage",
     "@id": "https://liamzur.co.il/blog/mashkanta-hashvaat-bankayim.html"
   },
-  "headline": "השוואת בנקים למשכנתא — אותה משכנתא, עשרות אלפי שקלים הפרש",
-  "description": "אותה משכנתא בדיוק יכולה לעלות עשרות אלפי שקלים יותר בבנק אחד מאשר באחר. דוגמה במספרים, מה משווים בין ההצעות ואיך משתמשים בסלים האחידים כדי להשוות נכון.",
+  "headline": "השוואת בנקים למשכנתא 2026: איך משווים הצעות ומה ההפרש",
+  "description": "השוואת בנקים למשכנתא: הפרש של 0.5% בריבית על 1.5 מיליון ₪ הוא כ-132,600 ₪. מה משווים בין ההצעות, איך משתמשים בסלים האחידים ואיך מורידים ריבית.",
   "image": "https://liamzur.co.il/card-photo-1.jpg",
   "inLanguage": "he",
   "datePublished": "2026-04-16",
-  "dateModified": "2026-11-15",
+  "dateModified": "2026-12-02",
   "author": {
     "@type": "Person",
     "@id": "https://liamzur.co.il/#liam-zur",
@@ -65,7 +65,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
 
   <style>
     :root{--gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#8B6914;--black:#080808;--black-soft:#111111;--black-card:#151515;--black-border:#222222;--white:#F5F0E8;--white-dim:#B0A89A;}
@@ -390,8 +390,8 @@
 }
 </script>
 <!-- Open Graph (WhatsApp, Facebook, Instagram) -->
-<meta property="og:title" content="השוואת בנקים למשכנתא: עשרות אלפי שקלים הפרש | ליאם צור">
-<meta property="og:description" content="אותה משכנתא בדיוק יכולה לעלות עשרות אלפי שקלים יותר בבנק אחד מאשר באחר. דוגמה במספרים, מה משווים בין ההצעות ואיך משתמשים בסלים האחידים כדי להשוות נכון.">
+<meta property="og:title" content="השוואת בנקים למשכנתא 2026: איך משווים הצעות ומה ההפרש | ליאם צור">
+<meta property="og:description" content="השוואת בנקים למשכנתא: הפרש של 0.5% בריבית על 1.5 מיליון ₪ הוא כ-132,600 ₪. מה משווים בין ההצעות, איך משתמשים בסלים האחידים ואיך מורידים ריבית.">
 <meta property="og:image" content="https://liamzur.co.il/card-photo-1.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="1200">
@@ -402,12 +402,12 @@
 <meta property="og:site_name" content="ליאם צור — יועץ משכנתאות">
 <!-- Twitter Cards (bonus coverage for Slack/Discord/X) -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="השוואת בנקים למשכנתא: עשרות אלפי שקלים הפרש | ליאם צור">
-<meta name="twitter:description" content="אותה משכנתא בדיוק יכולה לעלות עשרות אלפי שקלים יותר בבנק אחד מאשר באחר. דוגמה במספרים, מה משווים בין ההצעות ואיך משתמשים בסלים האחידים כדי להשוות נכון.">
+<meta name="twitter:title" content="השוואת בנקים למשכנתא 2026: איך משווים הצעות ומה ההפרש | ליאם צור">
+<meta name="twitter:description" content="השוואת בנקים למשכנתא: הפרש של 0.5% בריבית על 1.5 מיליון ₪ הוא כ-132,600 ₪. מה משווים בין ההצעות, איך משתמשים בסלים האחידים ואיך מורידים ריבית.">
 <meta name="twitter:image" content="https://liamzur.co.il/card-photo-1.jpg">
-  <link rel="stylesheet" href="/site-nav.css?v=10">
-  <script src="/site-nav.js?v=10" defer></script>
-  <link rel="stylesheet" href="/site-theme.css?v=10">
+  <link rel="stylesheet" href="/site-nav.css?v=11">
+  <script src="/site-nav.js?v=11" defer></script>
+  <link rel="stylesheet" href="/site-theme.css?v=11">
 </head>
 <body>
 

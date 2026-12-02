@@ -4,7 +4,7 @@
 <!-- Google tag (gtag.js) -->
 <script>
   /* Google Analytics נטען אחרי שהדף מוצג, כדי שלא יאט את הטעינה */
-  window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
+  window.addEventListener('load',function(){var go=function(){try{if(localStorage.getItem('cookieConsent')==='declined')return;}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-51X6NKF3ZR';document.head.appendChild(s);};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1);}});
 </script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -34,7 +34,7 @@
   <link rel="canonical" href="https://liamzur.co.il/blog/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
   <style>
 
     :root {
@@ -416,9 +416,9 @@
 <meta name="twitter:title" content="בלוג משכנתאות | ליאם צור - יועץ משכנתאות מורשה">
 <meta name="twitter:description" content="מדריכים על משכנתאות בשפה פשוטה: אחוז מימון, מסלולי ריבית, מחזור משכנתא, משכנתא לעצמאים ולזוגות צעירים, עם דוגמאות במספרים. ליאם צור - יועץ משכנתאות מורשה.">
 <meta name="twitter:image" content="https://liamzur.co.il/card-photo-1.jpg">
-  <link rel="stylesheet" href="/site-nav.css?v=10">
-  <script src="/site-nav.js?v=10" defer></script>
-  <link rel="stylesheet" href="/site-theme.css?v=10">
+  <link rel="stylesheet" href="/site-nav.css?v=11">
+  <script src="/site-nav.js?v=11" defer></script>
+  <link rel="stylesheet" href="/site-theme.css?v=11">
 <style>/* LZ-FILTERS */.blog-filters{margin:0 auto 28px;}.blog-grid [hidden]{display:none !important;}</style>
 </head>
 <body>
@@ -537,6 +537,15 @@
     </a>
 
     <!-- NEW POSTS 2026 -->
+    <a href="/blog/mashkanta-lekol-matara.html" class="blog-card" data-topics="michzur" data-date="2026-12-02">
+      <span class="card-tag">מדריך</span>
+      <div class="card-body">
+        <h2>משכנתא לכל מטרה: כמה אפשר לקבל ומתי זה משתלם</h2>
+        <p>התקרות של בנק ישראל, מה הבנק בודק, השוואה מול הלוואה רגילה ואיך מאחדים הלוואות נכון.</p>
+        <span class="card-read-more">קראו עוד</span>
+      </div>
+    </a>
+
     <a href="/blog/halvaat-zakaut.html" class="blog-card" data-topics="kniya ribit" data-date="2026-12-01">
       <span class="card-tag">מדריך</span>
       <div class="card-body">

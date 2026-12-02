@@ -92,7 +92,7 @@
     </url>
     <url>
         <loc>https://liamzur.co.il/blog/mashkanta-binyan-atzmit.html</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -158,7 +158,7 @@
     </url>
     <url>
         <loc>https://liamzur.co.il/blog/mashkanta-hashvaat-bankayim.html</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -285,6 +285,12 @@
     <url>
         <loc>https://liamzur.co.il/blog/halvaat-zakaut.html</loc>
         <lastmod>2026-12-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://liamzur.co.il/blog/mashkanta-lekol-matara.html</loc>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

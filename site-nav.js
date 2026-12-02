@@ -249,3 +249,41 @@
   });
   if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', 'dark');
 })();
+
+/* ── מדידה בהסכמה: Google Analytics ופיקסל Meta ──
+   נטענים רק אם המבקר לא לחץ "דחייה" בבאנר העוגיות. לחיצה על "דחייה" עוצרת את שניהם מיד. */
+(function () {
+  var GA_ID = 'G-51X6NKF3ZR', PIXEL_ID = '1075819068226760';
+  function consent() { try { return localStorage.getItem('cookieConsent'); } catch (e) { return null; } }
+  function stopTracking() {
+    window['ga-disable-' + GA_ID] = true;
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied' });
+    if (window.fbq) fbq('consent', 'revoke');
+  }
+  function loadPixel() {
+    if (window.fbq || consent() === 'declined') return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+    var p = location.pathname.replace(/\.html$/, '');
+    if (p === '/thanks') fbq('track', 'Lead');
+  }
+  if (consent() === 'declined') stopTracking();
+  /* כפתורי הבאנר: עובד בכל עמוד, גם בלי הפונקציות המקומיות */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#cookieBanner button');
+    if (!b) return;
+    var oc = (b.getAttribute('onclick') || '') + ' ' + (b.getAttribute('aria-label') || '') + ' ' + b.textContent;
+    if (/decline|דחי/.test(oc)) { try { localStorage.setItem('cookieConsent', 'declined'); } catch (x) {} stopTracking(); }
+    else if (/accept|אישור/.test(oc)) { try { localStorage.setItem('cookieConsent', 'accepted'); } catch (x) {} loadPixel(); }
+  }, true);
+  /* חיוג או וואטסאפ: אירוע Contact בפיקסל */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.fbq) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0 || h.indexOf('wa.me') !== -1) fbq('track', 'Contact');
+  });
+  var go = function () { setTimeout(loadPixel, 1500); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
