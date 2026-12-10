@@ -194,3 +194,47 @@ footer p, footer .footer-copy{ opacity:1 !important; }
 :is(.post-container,.article-container) a:not([class]):hover{color:#E8C97A;}
 [data-theme="light"] :is(.post-container,.article-container) a:not([class]){color:#7E5F10;}
 [data-theme="light"] :is(.post-container,.article-container) a:not([class]):hover{color:#5C4509;}
+
+/* ═══════════════════════════════════════════════════════════════
+   18. סרטון יוטיוב (Shorts) — תמונה עם כפתור הפעלה; הנגן נטען רק בלחיצה
+   ═══════════════════════════════════════════════════════════════ */
+.lz-video{margin:36px auto;max-width:300px;text-align:center;}
+.lz-video-frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--black-border,#2A2A2A);}
+.lz-video-frame button{all:unset;cursor:pointer;position:absolute;inset:0;display:block;}
+.lz-video-frame img,.lz-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;}
+.lz-video-frame button::after{content:"";position:absolute;top:50%;left:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#C9A84C);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .2s;}
+.lz-video-frame button::before{content:"";position:absolute;top:50%;left:50%;z-index:1;margin:-12px 0 0 -7px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #1A0F00;}
+.lz-video-frame button:hover::after,.lz-video-frame button:focus-visible::after{transform:scale(1.08);}
+.lz-video figcaption{margin-top:12px;color:var(--white-dim,#B0A89A);font-size:.85rem;line-height:1.6;}
+.lz-video figcaption strong{display:block;color:var(--white,#F5F0E8);font-size:.95rem;margin-bottom:4px;}
+.lz-video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px;}
+.lz-video-grid .lz-video{margin:0;max-width:none;}
+.lz-video--wide{max-width:720px;}
+.lz-video--wide .lz-video-frame{aspect-ratio:16/9;}
+.lz-video-grid--wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin-bottom:28px;}
+.lz-videos-main{max-width:1040px;}
+.lz-series-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 22px;}
+.lz-series-head h2{font-family:'Heebo',sans-serif;font-size:1.45rem;font-weight:700;margin:0;color:var(--white,#F5F0E8);}
+.lz-series-count{color:var(--gold,#C9A84C);font-size:.8rem;font-weight:600;letter-spacing:1px;}
+.lz-series[hidden]{display:none;}
+
+/* עקבו אחריי: אריח לכל רשת, האייקון בצבע של הרשת */
+.lz-follow{text-align:center;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.12),transparent 60%),var(--black-card,#151515);border-color:rgba(201,168,76,.35);}
+.lz-follow > h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;}
+.lz-follow-sub{color:var(--white-dim,#B0A89A);margin:0 auto 26px;max-width:520px;line-height:1.8;}
+.lz-follow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.lz-follow-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px 18px;border-radius:14px;background:var(--black,#080808);border:1px solid var(--black-border,#2A2A2A);text-decoration:none !important;transition:transform .2s,border-color .2s,box-shadow .2s;}
+.lz-follow-tile:hover,.lz-follow-tile:focus-visible{transform:translateY(-4px);border-color:var(--gold,#C9A84C);box-shadow:0 10px 28px rgba(0,0,0,.35);}
+.lz-follow-icon{height:54px;display:grid;place-items:center;margin-bottom:6px;color:var(--white,#F5F0E8);}
+.lz-follow-icon svg{width:44px;height:44px;}
+.lz-follow-youtube .lz-follow-icon svg{width:52px;}
+.lz-follow-name{color:var(--white,#F5F0E8);font-weight:700;font-size:1rem;}
+.lz-follow-handle{color:var(--white-dim,#B0A89A);font-size:.8rem;}
+.lz-follow-go{margin-top:6px;color:var(--gold,#C9A84C);font-weight:700;font-size:.82rem;}
+.lz-follow-call{margin:24px 0 0;color:var(--white-dim,#B0A89A);font-size:.92rem;}
+.lz-follow-call a{color:var(--gold,#C9A84C);font-weight:700;text-decoration:none;white-space:nowrap;}
+[data-theme="light"] .lz-follow-tile{background:#fff;}
+[data-theme="light"] .lz-follow-go,[data-theme="light"] .lz-follow-call a,[data-theme="light"] .lz-series-count{color:#7E5F10;}
+@media(max-width:700px){.lz-follow-grid{grid-template-columns:1fr 1fr;}.ui-card.lz-follow{padding:26px 18px;}}
+.lz-video-grid:not(.lz-video-grid--wide){grid-template-columns:repeat(auto-fill,minmax(200px,250px));justify-content:center;}
+.ui-hero .ui-actions{justify-content:center;position:relative;}

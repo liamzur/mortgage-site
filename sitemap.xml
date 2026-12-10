@@ -13,6 +13,12 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://liamzur.co.il/sirtonim.html</loc>
+        <lastmod>2026-12-10</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://liamzur.co.il/odot.html</loc>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
@@ -74,7 +80,7 @@
     </url>
     <url>
         <loc>https://liamzur.co.il/blog/mashkanta-ribit-keren.html</loc>
-        <lastmod>2026-11-12</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -128,7 +134,7 @@
     </url>
     <url>
         <loc>https://liamzur.co.il/blog/mashkanta-kitzur-shanim.html</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
