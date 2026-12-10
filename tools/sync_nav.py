@@ -18,7 +18,7 @@ SKIP = {'card.html'}                       # כרטיס הביקור הדיגי�
 SPACER = {'calculator.html', 'michzur.html', 'kama-ole-yoetz-mashkanta.html', 'checklist-pgisha-babank.html', 'odot.html', 'blog/mashkanta-binyan-atzmit.html', 'blog/yoetz-mashkanta.html', 'mechashev-zakaut.html', 'sirtonim.html'}
 
 MAIN = [('/#services', 'שירותים'), ('/#why', 'למה אני'), ('/#process', 'תהליך'),
-        ('/#testimonials', 'לקוחות'), ('/blog/', 'בלוג'), ('/faq.html', 'שאלות נפוצות')]
+        ('/#testimonials', 'לקוחות'), ('/blog/', 'בלוג'), ('/sirtonim.html', 'סרטונים'), ('/faq.html', 'שאלות נפוצות')]
 TOOLS = [('/michzur.html', 'בדיקת מחזור', '5 שאלות, 30 שניות: כדאי לך למחזר?', True),
          ('/checklist-pgisha-babank.html', "צ'קליסט לפגישה בבנק", 'מה להביא, מה לשאול ועל מה לא לחתום', True),
          ('/calculator.html', 'מחשבון משכנתא', 'החזר חודשי וסך הריבית לפי סכום ושנים', False),
