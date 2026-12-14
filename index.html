@@ -346,7 +346,7 @@ function svcGo(n){
   .why-section { background: var(--black-soft); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
   .why-visual { position: relative; height: 500px; }
   .why-card-main { position: absolute; inset: 0; background: linear-gradient(135deg, var(--black-card), #1a1500); border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
-  .why-card-main .big-num { font-family: 'Heebo', serif; font-size: 7rem; color: var(--gold); opacity: 0.9; line-height: 1; font-weight: 900; }
+  .why-card-main .big-num { font-family: 'Heebo', serif; font-size: clamp(3.2rem, 6.2vw, 5.8rem); color: var(--gold); opacity: 0.9; line-height: 1.1; font-weight: 900; white-space: nowrap; }
   .why-card-main .big-label { font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--white-dim); }
   .why-card-float { position: absolute; background: var(--black); border: 1px solid rgba(201,168,76,0.3); padding: 20px 24px; display: flex; align-items: center; gap: 16px; }
   .why-card-float.top { top: -20px; left: -30px; }
@@ -687,7 +687,7 @@ function svcGo(n){
     .why-visual { height: 220px; margin: 0 20px; }
     .why-card-float.top { top: -12px; left: -12px; padding: 14px 16px; }
     .why-card-float.bottom { bottom: -12px; right: -12px; padding: 14px 16px; }
-    .why-card-main .big-num { font-size: 4.5rem; }
+    .why-card-main .big-num { font-size: clamp(2.6rem, 13vw, 4rem); }
 
     /* PROCESS */
     .process-grid {
@@ -1195,15 +1195,11 @@ function svcGo(n){
       <p class="hero-call">או ישירות: <a class="hero-call-tel" href="tel:+972523434916" dir="ltr">052-343-4916</a><span aria-hidden="true">·</span><a class="hero-call-wa" href="https://wa.me/972523434916?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%90%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90" target="_blank" rel="noopener">וואטסאפ</a></p>
       <div class="hero-stats-row">
         <div class="stat">
-          <span class="stat-num">100+</span>
-          <span class="stat-label">לקוחות מרוצים</span>
-        </div>
-        <div class="stat">
           <span class="stat-num">3</span>
           <span class="stat-label">שנים בתחום</span>
         </div>
         <div class="stat">
-          <span class="stat-num">98%</span>
+          <span class="stat-num">100%</span>
           <span class="stat-label">שביעות רצון</span>
         </div>
       </div>
@@ -1351,8 +1347,9 @@ function svcGo(n){
 <section id="why" class="why-section">
   <div class="why-visual reveal">
     <div class="why-card-main">
-      <span class="big-num">&#8362;2M+</span>
-      <span class="big-label">חסכתי ללקוחותיי</span>
+      <span class="big-label">מעל</span>
+      <span class="big-num">2 מיליון &#8362;</span>
+      <span class="big-label">חסכתי ללקוחות שלי</span>
     </div>
     <div class="why-card-float bottom">
       <div class="icon">✦</div>
@@ -2349,7 +2346,7 @@ function svcGo(n){
     window.__observeReveals();
 
     // ── ספירה עולה למספרי ה-hero ────────────────────────────────
-    // "100+" -> סופר ל-100 ומחזיר את ה-+ ; "98%" -> שומר על ה-% .
+    // "100+" -> סופר ל-100 ומחזיר את ה-+ ; "100%" -> שומר על ה-% .
     (function() {
       var nums = document.querySelectorAll('.stat-num');
       if (!nums.length || prefersReducedMotion || !('IntersectionObserver' in window)) return;
