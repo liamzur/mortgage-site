@@ -109,7 +109,7 @@ h1{font-size:clamp(2.6rem,12vw,3.3rem);font-weight:700;letter-spacing:-.025em;li
 .save-chev{width:18px;height:18px;color:var(--gold);flex-shrink:0;}
 
 /* Stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-radius:22px;background:var(--surface);border:1px solid var(--hairline);}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-radius:22px;background:var(--surface);border:1px solid var(--hairline);}
 .stat{padding:18px 6px;text-align:center;}
 .stat + .stat{border-right:1px solid var(--hairline);}
 .stat b{display:block;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;direction:ltr;}
@@ -313,33 +313,8 @@ h1{font-size:clamp(2.6rem,12vw,3.3rem);font-weight:700;letter-spacing:-.025em;li
   <section class="section reveal">
     <div class="stats">
       <div class="stat"><b>3<i>+</i></b><span>שנות ניסיון</span></div>
-      <div class="stat"><b>5.0<i>★</i></b><span>דירוג לקוחות</span></div>
       <div class="stat"><b><i>₪</i>0</b><span>שיחת היכרות</span></div>
     </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section reveal" aria-label="המלצות לקוחות">
-    <div class="eyebrow">תוצאות של לקוחות</div>
-    <div class="h3">מספרים שמדברים בעד עצמם</div>
-    <div class="reviews" id="reviews">
-      <article class="review">
-        <div class="num">₪120,000<small>חיסכון במחזור משכנתא</small></div>
-        <p>״מחזרתי משכנתא קיימת בעזרת ליאם וחסכתי 120,000 שקל לאורך תקופת ההלוואה. שירות מקצועי, מהיר ואישי מאוד.״</p>
-        <footer><div><b>דנה לוי</b>מחזור משכנתא · רחובות</div><span class="stars">★★★★★</span></footer>
-      </article>
-      <article class="review">
-        <div class="num">₪800 פחות<small>בהחזר החודשי</small></div>
-        <p>״הגענו לייעוץ אחרי שהבנק הציע לנו ריבית גבוהה. ליאם הצליח להשיג לנו הפחתה משמעותית. ההחזר החודשי ירד ב-800 שקל!״</p>
-        <footer><div><b>רון ומיכל אברהם</b>דירה ראשונה · תל אביב</div><span class="stars">★★★★★</span></footer>
-      </article>
-      <article class="review">
-        <div class="num">נכס נוסף<small>בזכות תמהיל חכם</small></div>
-        <p>״כמשקיע נדל״ן, חשוב לי למקסם את המינוף הפיננסי. ליאם בנה לי תמהיל חכם שאיפשר לי לרכוש נכס נוסף עם הכסף שחסכתי.״</p>
-        <footer><div><b>יוסי כהן</b>משקיע נדל״ן · ירושלים</div><span class="stars">★★★★★</span></footer>
-      </article>
-    </div>
-    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </section>
 
   <!-- HOW I HELP -->
@@ -469,20 +444,6 @@ h1{font-size:clamp(2.6rem,12vw,3.3rem);font-weight:700;letter-spacing:-.025em;li
       var e = es[0]; dock.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
     }).observe(ctas);
   }
-
-  // Testimonials dots + gentle autoplay
-  var rv = document.getElementById('reviews'), dots = document.querySelectorAll('#dots i'), cards = rv.children, idx = 0, auto;
-  function current(){
-    var c = rv.getBoundingClientRect(), mid = c.left + c.width/2, best = 0, bd = 1e9;
-    for(var i=0;i<cards.length;i++){ var r = cards[i].getBoundingClientRect(), d = Math.abs(r.left + r.width/2 - mid); if(d<bd){bd=d;best=i;} }
-    return best;
-  }
-  rv.addEventListener('scroll', function(){ idx = current(); dots.forEach(function(d,i){ d.classList.toggle('on', i===idx); }); }, {passive:true});
-  function go(i){ var r = cards[i].getBoundingClientRect(), c = rv.getBoundingClientRect(); rv.scrollTo({left: rv.scrollLeft + (r.left + r.width/2) - (c.left + c.width/2), behavior:'smooth'}); }
-  function startAuto(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; auto = setInterval(function(){ go((idx+1) % cards.length); }, 5000); }
-  function stopAuto(){ clearInterval(auto); }
-  ['touchstart','pointerdown','wheel'].forEach(function(ev){ rv.addEventListener(ev, stopAuto, {passive:true}); });
-  startAuto();
 
   // Share
   document.getElementById('shareBtn').addEventListener('click', function(){
