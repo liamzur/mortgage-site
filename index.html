@@ -344,10 +344,13 @@ function svcGo(n){
 
   /* WHY */
   .why-section { background: var(--black-soft); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-  .why-visual { position: relative; height: 500px; }
+  .why-visual { position: relative; height: 640px; }
   .why-card-main { position: absolute; inset: 0; background: linear-gradient(135deg, var(--black-card), #1a1500); border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
-  .why-card-main .big-num { font-family: 'Heebo', serif; font-size: clamp(3.2rem, 6.2vw, 5.8rem); color: var(--gold); opacity: 0.9; line-height: 1.1; font-weight: 900; white-space: nowrap; }
-  .why-card-main .big-label { font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--white-dim); }
+  .why-card-main { overflow: hidden; border-radius: 18px; justify-content: flex-end; padding: 0 20px 100px; }
+  .why-card-main .why-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .why-card-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,8,0) 48%, rgba(8,8,8,.82) 78%, rgba(8,8,8,.95)); }
+  html .why-section .why-card-main .why-quote { position: relative; z-index: 1; margin: 0; text-align: center; color: #F5F0E8 !important; font-size: clamp(1.45rem, 2.4vw, 2.1rem); font-weight: 700; line-height: 1.35; }
+  .why-card-float { z-index: 2; border-radius: 14px; }
   .why-card-float { position: absolute; background: var(--black); border: 1px solid rgba(201,168,76,0.3); padding: 20px 24px; display: flex; align-items: center; gap: 16px; }
   .why-card-float.top { top: -20px; left: -30px; }
   .why-card-float.bottom { bottom: -20px; right: -30px; }
@@ -684,10 +687,10 @@ function svcGo(n){
 
     /* WHY */
     .why-section { grid-template-columns: 1fr; gap: 48px; padding: 64px 20px; }
-    .why-visual { height: 220px; margin: 0 20px; }
+    .why-visual { height: 460px; margin: 0; }
     .why-card-float.top { top: -12px; left: -12px; padding: 14px 16px; }
     .why-card-float.bottom { bottom: -12px; right: -12px; padding: 14px 16px; }
-    .why-card-main .big-num { font-size: clamp(2.6rem, 13vw, 4rem); }
+    .why-card-main { padding-bottom: 84px; }
 
     /* PROCESS */
     .process-grid {
@@ -728,7 +731,8 @@ function svcGo(n){
     .process-grid { grid-template-columns: 1fr; gap: 32px; }
     .hero-actions { flex-direction: column; align-items: flex-start; }
     .btn-ghost { justify-content: flex-start; }
-    .why-card-float.top, .why-card-float.bottom { display: none; }
+    .why-card-float.bottom { right: 50%; transform: translateX(50%); bottom: -28px; white-space: nowrap; }
+    .why-visual { margin-bottom: 28px; }
   }
 
   /* ── MOBILE — אנימציה מכווצת, לא מבוטלת ──
@@ -1347,13 +1351,12 @@ function svcGo(n){
 <section id="why" class="why-section">
   <div class="why-visual reveal">
     <div class="why-card-main">
-      <span class="big-label">מעל</span>
-      <span class="big-num">2 מיליון &#8362;</span>
-      <span class="big-label">חסכתי ללקוחות שלי</span>
+      <img class="why-photo" src="liam-office.jpg" alt="ליאם צור, יועץ משכנתאות" width="840" height="1120" loading="lazy" decoding="async">
+      <p class="why-quote">אני עובד בשבילכם,<br>לא בשביל הבנק</p>
     </div>
     <div class="why-card-float bottom">
-      <div class="icon">✦</div>
-      <div class="text"><strong>חבר בהתאחדות</strong><span>יועצי המשכנתאות בישראל</span></div>
+      <div class="icon">₪</div>
+      <div class="text"><strong>מעל 2 מיליון &#8362;</strong><span>חסכתי ללקוחות שלי</span></div>
     </div>
   </div>
   <div class="reveal">
