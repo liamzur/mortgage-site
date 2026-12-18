@@ -31,6 +31,23 @@
   document.addEventListener('focusin', function (e) { if (e.target.matches('input,textarea,select')) { mHide.typing = true; mPaint(); } });
   document.addEventListener('focusout', function (e) { if (e.target.matches('input,textarea,select')) { mHide.typing = false; mPaint(); } });
 
+  /* the bar follows the scroll: down = shrinks into a small bubble, up = opens back */
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) {
+    var bP = 0, bY = Math.max(0, window.scrollY), bIdle, bBusy = false;
+    var bSet = function (v, track) { bP = v; mbar.classList.toggle('is-tracking', track); mbar.style.setProperty('--lzp', v.toFixed(3)); };
+    var bMove = function () {
+      bBusy = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var y = Math.min(Math.max(0, window.scrollY), Math.max(0, max)), d = y - bY;
+      bY = y;
+      if (d) bSet(y < 40 ? 0 : Math.min(1, Math.max(0, bP + d / 160)), true);
+      clearTimeout(bIdle);
+      bIdle = setTimeout(function () { bSet(bP > 0.5 ? 1 : 0, false); }, 110);
+    };
+    window.addEventListener('scroll', function () { if (!bBusy) { bBusy = true; requestAnimationFrame(bMove); } }, { passive: true });
+    mbar.addEventListener('focusin', function () { bSet(0, false); });
+  }
+
   /* ── quick lead form: step 1 topic, step 2 name + phone (sheet from any "/#contact" link + inline mounts) ──
      Same two channels as every lead form on the site: email (Web3Forms) + WhatsApp alert (/api/lead).
      The lead counts as received if at least one succeeds, then the visitor goes to /thanks. */
