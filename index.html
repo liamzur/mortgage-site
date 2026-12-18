@@ -1446,10 +1446,32 @@ function svcGo(n){
 </section>
 <section id="testimonials" class="testimonials-section" style="text-align:center;">
   <div class="section-label" style="justify-content:center;">לקוחות</div>
-  <h2 class="section-title reveal">עבדנו יחד?<br>ספרו איך היה</h2>
-  <p style="color:var(--white-dim);max-width:520px;margin:0 auto 28px;line-height:1.8;">כמה מילים מכם עוזרות למי שעומד עכשיו לפני משכנתא. ההמלצה נשלחת אליי, ומתפרסמת באתר אחרי אישור.</p>
-  <button type="button" class="ui-btn-ghost" onclick="openReviewModal()">כתיבת המלצה</button>
+  <h2 class="section-title reveal">מה לקוחות כותבים<br>עליי בגוגל</h2>
+  <a class="g-rating" href="https://www.google.com/maps?cid=4058143882597781954" target="_blank" rel="noopener">
+    <span class="g-score">5.0</span><span class="g-stars" aria-hidden="true">★★★★★</span><span class="g-count">2 ביקורות בגוגל</span>
+  </a>
+  <div class="g-reviews">
+    <figure class="g-review">
+      <div class="g-stars" aria-label="5 כוכבים">★★★★★</div>
+      <blockquote>"שירות מעולה, תמיד זמין ובאמת שלא חשבתי שאוכל לחסוך ככה! מקצוען ואני ממליצה בחום!"</blockquote>
+      <figcaption>מור ג. · ביקורת בגוגל</figcaption>
+    </figure>
+  </div>
+  <div class="ui-actions" style="justify-content:center;">
+    <a class="ui-btn" href="https://g.page/r/CcJRqjlcbFE4EBM/review" target="_blank" rel="noopener">עבדנו יחד? כתבו ביקורת בגוגל</a>
+    <a class="ui-btn-ghost" href="https://www.google.com/maps?cid=4058143882597781954" target="_blank" rel="noopener">לכל הביקורות</a>
+  </div>
 </section>
+<style>
+.g-rating{display:inline-flex;align-items:center;gap:10px;margin:0 auto 32px;padding:10px 20px;border:1px solid rgba(201,168,76,.3);border-radius:999px;text-decoration:none;color:var(--white)}
+.g-score{font-size:1.3rem;font-weight:800}
+.g-stars{color:#F4B400;letter-spacing:2px}
+.g-count{color:var(--white-dim);font-size:.92rem}
+.g-reviews{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:0 auto 32px;max-width:900px}
+.g-review{flex:1 1 320px;max-width:520px;margin:0;padding:28px;background:var(--black-card);border:1px solid var(--black-border);border-radius:18px;text-align:right}
+.g-review blockquote{background:none!important;border:0!important;padding:0!important;margin:12px 0 16px;color:var(--white);font-size:1.08rem;line-height:1.8}
+.g-review figcaption{color:var(--white-dim);font-size:.88rem}
+</style>
 
 <!-- REVIEW MODAL -->
 <div id="reviewModalOverlay" style="
