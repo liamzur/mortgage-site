@@ -184,7 +184,7 @@ body.lz-locked{overflow:hidden}
    התנועה כולה ב-transform ו-opacity בלבד, כדי שתרוץ חלק בטלפון: הרקע הוא שני חצאים אטומים שמחליקים זה אל זה, והכפתורים זזים איתם.
    --lzm רוחב הכפתור הזהוב, 116px = שני עיגולים 46 + רווחים. --lzs = כמה כל צד זז פנימה */
 @media (max-width:768px){
-  .lz-mbar{--lzw:min(100vw - 20px,440px); --lzm:150px; --lzs:calc((var(--lzw) - 116px - var(--lzm))/2); --lze:.8s cubic-bezier(.4,.1,.1,1);
+  .lz-mbar{--lzw:min(100vw - 20px,440px); --lzm:150px; --lzs:calc((var(--lzw) - 116px - var(--lzm))/2); --lze:1s cubic-bezier(.26,.28,.06,1); /* קפיץ רך. לא linear(): ספארי באייפון לא מריץ אותו על כרטיס המסך */
     --lzbg:#121110; --lzbd:rgba(201,168,76,.3); --lzsh:rgba(0,0,0,.5);
     position:fixed; left:50%; right:auto; top:auto; bottom:calc(10px + env(safe-area-inset-bottom,0px)); width:var(--lzw); height:58px; min-height:0; max-height:none; margin:0; box-sizing:border-box; z-index:900;
     display:flex; gap:6px; padding:6px; direction:rtl; background:none; border:0; pointer-events:none;
@@ -221,10 +221,6 @@ body.lz-locked{overflow:hidden}
   [data-theme="light"] .lz-mbar .lz-mbar-main{background:#7E5F10; color:#FFFFFF!important}
   html.lz-has-mbar body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   html.lz-has-mbar .whatsapp-float{display:none!important}
-}
-/* קפיץ רך בסגנון iOS: מתחיל לאט, מאט בהדרגה, בלי לקפוץ מעבר לנקודה */
-@supports (transition-timing-function:linear(0,1)){
-  @media (max-width:768px){ .lz-mbar{--lze:1s linear(0,0.0339,0.1129,0.2125,0.3176,0.4193,0.5127,0.5958,0.6679,0.7293,0.7808,0.8237,0.859,0.8878,0.9112,0.9301,0.9452,0.9574,0.967,0.9747,0.9808,0.9856,0.9894,0.9924,0.9947,0.9966,0.998,0.9991,1)} }
 }
 @media (max-width:360px){ .lz-mbar a{font-size:.82rem} }
 @media (max-width:349px){ .lz-mbar .lz-mbar-tel span{display:none} .lz-mbar.is-small .lz-mbar-tel svg{transform:translateX(var(--lzs))} }
