@@ -14,7 +14,7 @@
     mbar.className = 'lz-mbar';
     mbar.setAttribute('role', 'navigation');
     mbar.setAttribute('aria-label', 'יצירת קשר מהירה');
-    mbar.innerHTML =
+    mbar.innerHTML = '<i class="lz-mbar-sh" aria-hidden="true"></i>' +
       '<a class="lz-mbar-tel" href="tel:+972523434916" aria-label="התקשרו 052-343-4916">' + icon('.lz-dcontact a[href^="tel"]') + '<span dir="ltr">052-343-4916</span></a>' +
       '<a class="lz-mbar-wa" href="https://wa.me/972523434916?text=' + encodeURIComponent('היי ליאם, אשמח לייעוץ משכנתא') + '" target="_blank" rel="noopener" aria-label="וואטסאפ">' + icon('.lz-dcontact a[href*="wa.me"]') + '</a>' +
       '<a class="lz-mbar-main" href="/#contact">ייעוץ ראשוני חינם</a>';
@@ -31,21 +31,21 @@
   document.addEventListener('focusin', function (e) { if (e.target.matches('input,textarea,select')) { mHide.typing = true; mPaint(); } });
   document.addEventListener('focusout', function (e) { if (e.target.matches('input,textarea,select')) { mHide.typing = false; mPaint(); } });
 
-  /* the bar follows the scroll: down = shrinks into a small bubble, up = opens back */
+  /* scrolling down gathers the bar into a small bubble, scrolling up opens it.
+     Only a class is switched here; the motion itself is one CSS transition (transform/opacity), so it never waits for scroll events. */
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) {
-    var bP = 0, bY = Math.max(0, window.scrollY), bIdle, bBusy = false;
-    var bSet = function (v, track) { bP = v; mbar.classList.toggle('is-tracking', track); mbar.style.setProperty('--lzp', v.toFixed(3)); };
-    var bMove = function () {
-      bBusy = false;
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var y = Math.min(Math.max(0, window.scrollY), Math.max(0, max)), d = y - bY;
+    var bY = Math.max(0, window.scrollY), bRun = 0, bSmall = false;
+    var bSet = function (v) { bRun = 0; if (v !== bSmall) { bSmall = v; mbar.classList.toggle('is-small', v); } };
+    window.addEventListener('scroll', function () {
+      var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var y = Math.min(Math.max(0, window.scrollY), max), d = y - bY;
       bY = y;
-      if (d) bSet(y < 40 ? 0 : Math.min(1, Math.max(0, bP + d / 160)), true);
-      clearTimeout(bIdle);
-      bIdle = setTimeout(function () { bSet(bP > 0.5 ? 1 : 0, false); }, 110);
-    };
-    window.addEventListener('scroll', function () { if (!bBusy) { bBusy = true; requestAnimationFrame(bMove); } }, { passive: true });
-    mbar.addEventListener('focusin', function () { bSet(0, false); });
+      if (y < 60) { bSet(false); return; }
+      if (!d) return;
+      bRun = (d > 0) === (bRun > 0) ? bRun + d : d;   /* distance in the current direction */
+      if (bRun > 12) bSet(true); else if (bRun < -24) bSet(false);
+    }, { passive: true });
+    mbar.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) bSet(false); });
   }
 
   /* ── quick lead form: step 1 topic, step 2 name + phone (sheet from any "/#contact" link + inline mounts) ──
@@ -235,7 +235,7 @@
   if (drawer) {
     drawer.querySelector('.lz-scrim').addEventListener('click', function () { setDrawer(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setDrawer(false); burger.focus(); } });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1060 && drawer.classList.contains('is-open')) setDrawer(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1120 && drawer.classList.contains('is-open')) setDrawer(false); });
   }
 
   /* ── same-page section links: smooth scroll under the fixed bar ── */

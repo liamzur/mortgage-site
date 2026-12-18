@@ -154,7 +154,7 @@
   .lz-link,.lz-drop-btn{padding:0 10px; font-size:.9rem}
   .lz-inner{gap:18px}
 }
-@media (max-width:1060px){
+@media (max-width:1120px){
   .lz-header{--lz-h:66px}
   .lz-navwrap,.lz-cta{display:none}
   .lz-burger{display:inline-flex}
@@ -164,9 +164,9 @@
   .lz-nav-spacer{--lz-h-out:66px}
   .lz-drawer{--lz-drawer-top:66px}
 }
-@media (min-width:1061px){ .lz-drawer{display:none} }
+@media (min-width:1121px){ .lz-drawer{display:none} }
 @media (max-width:768px){ .lz-tel{display:none} }
-@media (min-width:1061px) and (max-width:1240px){ .lz-tel{padding:0 14px; font-size:.86rem} .lz-tel svg{display:none} }
+@media (min-width:1121px) and (max-width:1240px){ .lz-tel{padding:0 14px; font-size:.86rem} .lz-tel svg{display:none} }
 @media (prefers-reduced-motion:reduce){
   .lz-header,.lz-menu,.lz-panel,.lz-scrim,.lz-burger span{transition:none!important}
 }
@@ -180,34 +180,51 @@ body.lz-locked{overflow:hidden}
 
 /* ── סרגל פעולות קבוע בנייד: התקשרו / וואטסאפ / ייעוץ חינם (נבנה ע"י site-nav.js) ── */
 .lz-mbar{display:none}
-/* --lzp: 0 = סרגל מלא, 1 = בועה קטנה. site-nav.js מזיז אותו לפי הגלילה */
-@property --lzp{syntax:"<number>"; inherits:true; initial-value:0}
+/* בגלילה למטה הסרגל מתכנס לבועה (is-small, נקבע ב-site-nav.js).
+   התנועה כולה ב-transform ו-opacity בלבד, כדי שתרוץ חלק בטלפון: הרקע הוא שני חצאים אטומים שמחליקים זה אל זה, והכפתורים זזים איתם.
+   --lzm רוחב הכפתור הזהוב, 116px = שני עיגולים 46 + רווחים. --lzs = כמה כל צד זז פנימה */
 @media (max-width:768px){
-  .lz-mbar{position:fixed; --lzp:0; left:50%; right:auto; bottom:calc(10px + env(safe-area-inset-bottom,0px)); top:auto; width:calc((100% - 20px)*(1 - var(--lzp)) + 264px*var(--lzp)); transform:translateX(-50%); height:auto; min-height:0; max-height:none; margin:0; box-sizing:border-box; z-index:900;
-    display:flex; gap:6px; padding:6px; border-radius:999px;
-    background:rgba(14,14,14,.86); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
-    border:1px solid rgba(201,168,76,.25); box-shadow:0 10px 30px rgba(0,0,0,.45);
-    transition:--lzp .45s cubic-bezier(.3,1.35,.5,1), transform .4s cubic-bezier(.16,1,.3,1), opacity .3s}
-  .lz-mbar.is-tracking{transition:transform .4s cubic-bezier(.16,1,.3,1), opacity .3s}
-  .lz-mbar a{flex:1; display:flex; align-items:center; justify-content:center; gap:6px; height:46px; min-height:0; padding:0 8px; margin:0; border-radius:999px; border:0;
-    color:#F5F0E8!important; text-decoration:none!important; font:600 .9rem/1 'Heebo',sans-serif; white-space:nowrap}
+  .lz-mbar{--lzw:min(100vw - 20px,440px); --lzm:150px; --lzs:calc((var(--lzw) - 116px - var(--lzm))/2); --lze:.42s cubic-bezier(.32,.72,0,1);
+    --lzbg:#121110; --lzbd:rgba(201,168,76,.3); --lzsh:rgba(0,0,0,.5);
+    position:fixed; left:50%; right:auto; top:auto; bottom:calc(10px + env(safe-area-inset-bottom,0px)); width:var(--lzw); height:58px; min-height:0; max-height:none; margin:0; box-sizing:border-box; z-index:900;
+    display:flex; gap:6px; padding:6px; direction:rtl; background:none; border:0; pointer-events:none;
+    transform:translateX(-50%); transition:transform .4s cubic-bezier(.16,1,.3,1), opacity .3s}
+  .lz-mbar::before,.lz-mbar::after{content:""; position:absolute; z-index:-1; top:0; bottom:0; width:calc(50% + 1px); box-sizing:border-box; background:var(--lzbg); border:1px solid var(--lzbd); transition:transform var(--lze); will-change:transform}
+  .lz-mbar::before{right:0; border-left:0; border-radius:0 999px 999px 0}
+  .lz-mbar::after{left:0; border-right:0; border-radius:999px 0 0 999px}
+  .lz-mbar-sh{position:absolute; z-index:-2; inset:0; pointer-events:none}
+  .lz-mbar-sh::before,.lz-mbar-sh::after{content:""; position:absolute; top:4px; bottom:4px; left:8px; right:8px; border-radius:999px; box-shadow:0 8px 26px var(--lzsh); transition:opacity .3s}
+  .lz-mbar-sh::after{left:calc(var(--lzs) + 8px); right:calc(var(--lzs) + 8px); opacity:0}
+  .lz-mbar a{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:6px; height:46px; min-height:0; padding:0; margin:0; border-radius:999px; border:0; pointer-events:auto;
+    color:#F5F0E8!important; text-decoration:none!important; font:600 .9rem/1 'Heebo',sans-serif; white-space:nowrap; transition:transform var(--lze); will-change:transform}
   .lz-mbar a svg{width:16px; height:16px; fill:#C9A84C; flex:none}
-  .lz-mbar .lz-mbar-tel{flex:calc(1.25*(1 - var(--lzp))) 0 calc(46px*var(--lzp)); min-width:46px; gap:calc(6px*(1 - var(--lzp))); padding:0 calc(8px*(1 - var(--lzp))); letter-spacing:.3px; overflow:hidden}
-  .lz-mbar .lz-mbar-tel span{max-width:calc(120px*(1 - var(--lzp))); opacity:calc(1 - 1.6*var(--lzp)); overflow:hidden}
-  .lz-mbar .lz-mbar-tel svg{transform:scale(calc(1 + .25*var(--lzp)))}
-  .lz-mbar .lz-mbar-wa{flex:0 0 46px; padding:0}
+  .lz-mbar .lz-mbar-tel{flex:1 1 0; min-width:46px; letter-spacing:.2px}
+  .lz-mbar .lz-mbar-tel svg{transition:transform var(--lze)}
+  .lz-mbar .lz-mbar-tel span{width:88px; text-align:center; transition:opacity .25s .1s}
+  .lz-mbar .lz-mbar-wa{width:46px}
   .lz-mbar .lz-mbar-wa svg{width:20px; height:20px}
-  .lz-mbar .lz-mbar-main{flex:1.5; background:linear-gradient(180deg,#E3C878,#C9A84C 60%,#B8963E); color:#1A0F00!important; font-weight:700}
-  .lz-mbar.is-hidden, body.lz-locked .lz-mbar{opacity:0; transform:translate(-50%,130%); pointer-events:none}
-  [data-theme="light"] .lz-mbar{background:rgba(255,255,255,.9); border-color:#E5DCC8; box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .lz-mbar .lz-mbar-main{width:var(--lzm); background:linear-gradient(180deg,#E3C878,#C9A84C 60%,#B8963E); color:#1A0F00!important; font-weight:700}
+
+  .lz-mbar.is-small::before,.lz-mbar.is-small .lz-mbar-tel{transform:translateX(calc(-1*var(--lzs)))}
+  .lz-mbar.is-small::after,.lz-mbar.is-small .lz-mbar-wa,.lz-mbar.is-small .lz-mbar-main{transform:translateX(var(--lzs))}
+  /* האייקון עובר מאמצע הכפתור הרחב (16+6+88) לאמצע העיגול */
+  .lz-mbar.is-small .lz-mbar-tel svg{transform:translateX(calc(var(--lzs) - 47px)) scale(1.2)}
+  .lz-mbar.is-small .lz-mbar-tel span{opacity:0; transition:opacity .12s}
+  .lz-mbar.is-small .lz-mbar-sh::before{opacity:0}
+  .lz-mbar.is-small .lz-mbar-sh::after{opacity:1}
+
+  .lz-mbar.is-hidden, body.lz-locked .lz-mbar{opacity:0; transform:translate(-50%,130%)}
+  .lz-mbar.is-hidden a, body.lz-locked .lz-mbar a{pointer-events:none}
+  [data-theme="light"] .lz-mbar{--lzbg:#FFFFFF; --lzbd:#E5DCC8; --lzsh:rgba(0,0,0,.16)}
   [data-theme="light"] .lz-mbar a{color:#1A1814!important}
   [data-theme="light"] .lz-mbar a svg{fill:#7E5F10}
   [data-theme="light"] .lz-mbar .lz-mbar-main{background:#7E5F10; color:#FFFFFF!important}
   html.lz-has-mbar body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   html.lz-has-mbar .whatsapp-float{display:none!important}
 }
-@media (max-width:360px){ .lz-mbar a{font-size:.82rem; gap:4px} }
-@media (prefers-reduced-motion:reduce){ .lz-mbar{transition:none!important} }
+@media (max-width:360px){ .lz-mbar a{font-size:.82rem} }
+@media (max-width:349px){ .lz-mbar .lz-mbar-tel span{display:none} .lz-mbar.is-small .lz-mbar-tel svg{transform:translateX(var(--lzs))} }
+@media (prefers-reduced-motion:reduce){ .lz-mbar,.lz-mbar *,.lz-mbar::before,.lz-mbar::after{transition:none!important} }
 
 /* ── טופס מהיר בשני צעדים (נבנה ע"י site-nav.js): חלון שנפתח מכל "ייעוץ ראשוני חינם" + תיבות בתוך עמודים ── */
 .lzl{font-family:'Heebo',system-ui,sans-serif; direction:rtl; --lzl-ink:#F5F0E8; --lzl-dim:#A8A296; --lzl-line:rgba(201,168,76,.28); --lzl-field:#0D0D0D; --lzl-chip:#121212}
