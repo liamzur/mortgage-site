@@ -17,15 +17,54 @@
   series   שם הסדרה שתחתיה הסרטון יופיע בעמוד, למשל 'משכנתא במספרים', 'משכנתא בהדמיה'
   title, date (ISO), caption (ההסבר מתחת לסרטון, עם המספרים)
   article, article_title, after   (לא חובה) המאמר שבו הסרטון יוטמע, ומחרוזת שלפניה הוא ייכנס
+  also     (לא חובה) עמודים נוספים: רשימה של (עמוד, מחרוזת שלפניה הסרטון ייכנס). סרטון אחד לכל עמוד
 """
 import html, json, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # סדר הסדרות בעמוד. סדרה שלא ברשימה תופיע בסוף.
-SERIES_ORDER = ['משכנתא במספרים', 'משכנתא למתחילים', 'משכנתא בהדמיה']
+SERIES_ORDER = ['משכנתא בפשטות', 'משכנתא במספרים', 'משכנתא בהדמיה']
 
 VIDEOS = [
+    {
+        'id': 'cwMiySXJvuw',
+        'format': 'short',
+        'series': 'משכנתא בפשטות',
+        'title': 'מה זה ריבית פריים? הסבר פשוט',
+        'date': '2026-12-17T17:02:27+00:00',
+        'caption': 'למה הפריים הוא מסלול גמיש, ומה קורה להחזר כשבנק ישראל מוריד או מעלה את הריבית. '
+                   'העמלה של 0.1% שמוזכרת בסרטון נגבית כשפורעים בלי להודיע לבנק מראש, ואפשר להימנע ממנה.',
+        'article': 'blog/mashkanta-maslul-zol.html',
+        'article_title': 'המסלול הזול ביותר במשכנתא',
+        'after': '<h3>ריבית קבועה לא צמודה (קל"צ)</h3>',
+        'also': [('blog/tipim-hokhmat-mashkanta.html', '<h2 id="sec-5">')],
+    },
+    {
+        'id': 'Xk-SxTLqE9s',
+        'format': 'short',
+        'series': 'משכנתא בפשטות',
+        'title': 'משכנתא למתחילים, פרק 1: שלושה מונחים שחייבים להכיר',
+        'date': '2026-12-15T17:02:39+00:00',
+        'caption': 'פריים: ריבית שמשתנה לפי החלטת בנק ישראל. קל"צ (קבועה לא צמודה): הריבית וההחזר קבועים. '
+                   'ק"צ (קבועה צמודה): הריבית קבועה, אבל המדד משפיע על קרן ההלוואה.',
+        'article': 'blog/maslulei-mashkanta.html',
+        'article_title': 'מסלולי המשכנתא',
+        'after': '<h3>פריים</h3>',
+        'also': [('blog/mashkanta-zugot-tzeirim.html', '<h2 id="sec-7">'), ('glossary.html', '<!-- CTA -->')],
+    },
+    {
+        'id': 'muh32tb3V0w',
+        'format': 'short',
+        'series': 'משכנתא בפשטות',
+        'title': 'הסוד שהבנקאים לא מגלים לכם על המשכנתא',
+        'date': '2026-12-13T17:03:05+00:00',
+        'caption': 'עבדתי בבנק לפני שהפכתי ליועץ משכנתאות עצמאי. הטיפ הכי גדול שלי לפגישה בבנק: לא להסתפק בהצעה הראשונה.',
+        'article': 'blog/mashkanta-ribit-klali.html',
+        'article_title': 'למה כל לקוח מקבל ריבית אחרת',
+        'after': '<div class="series-nav">',
+        'also': [('blog/yoetz-mashkanta.html', '<h2 id="sec-4">')],
+    },
     {
         'id': 'CBp6yBW1bkE',
         'format': 'short',
@@ -37,6 +76,7 @@ VIDEOS = [
         'article': 'blog/mashkanta-ribit-keren.html',
         'article_title': 'ריבית וקרן: לאן הולך הכסף',
         'after': '<h2>למה זה חשוב לכם?</h2>',
+        'also': [('blog/mashkanta-hashvaat-bankayim.html', '<h2 id="sec-3">')],
     },
     {
         'id': 'OClKAx2uaXA',
@@ -49,6 +89,7 @@ VIDEOS = [
         'article': 'blog/mashkanta-kitzur-shanim.html',
         'article_title': 'איך לקצר שנים מהמשכנתא',
         'after': '<h2 id="sec-3">',
+        'also': [('blog/kama-mashkanta-efshar-lekabel.html', '<h2 id="sec-5">'), ('calculator.html', '<!-- FOOTER -->')],
     },
 ]
 
@@ -103,18 +144,18 @@ def video_object(v):
 
 
 def embed_in_articles():
-    for v in VIDEOS:
-        if not v.get('article'):
-            continue
-        p = ROOT / v['article']
+    places = [(v, page, after) for v in VIDEOS
+              for page, after in ([(v['article'], v['after'])] if v.get('article') else []) + v.get('also', [])]
+    for v, page, after in places:
+        p = ROOT / page
         h = p.read_text(encoding='utf-8')
         tag = f"LZ-VIDEO:{v['id']}"
         block = f'<!-- {tag} -->\n  {figure(v)}\n  <!-- /{tag} -->\n  '
         if tag in h:
             h = re.sub(rf'<!-- {tag} -->[\s\S]*?<!-- /{tag} -->\n  ', lambda m: block, h, count=1)
         else:
-            assert h.count(v['after']) == 1, f"anchor not unique in {p.name}"
-            h = h.replace(v['after'], block + v['after'], 1)
+            assert h.count(after) == 1, f"anchor not unique in {p.name}"
+            h = h.replace(after, block + after, 1)
         ld = f'<script type="application/ld+json" id="ld-{v["id"]}">' + json.dumps(
             {'@context': 'https://schema.org', **video_object(v)}, ensure_ascii=False) + '</script>'
         if f'id="ld-{v["id"]}"' in h:
@@ -122,7 +163,7 @@ def embed_in_articles():
         else:
             h = h.replace('</head>', ld + '\n</head>', 1)
         p.write_text(h, encoding='utf-8')
-        print('  embedded', v['id'], '→', v['article'])
+        print('  embedded', v['id'], '→', page)
 
 
 def social_icons(base):
@@ -221,10 +262,12 @@ def build_page():
     head = base[:head_end]
     head = re.sub(r'<title>.*?</title>', '<title>סרטוני משכנתא | ליאם צור, יועץ משכנתאות</title>', head, count=1)
     head = re.sub(r'<meta name="description" content="[^"]*">',
-                  '<meta name="description" content="סרטוני משכנתא קצרים וברורים: כמה עולה חצי אחוז ריבית, 25 או 30 שנה, ועוד. כל מספר מחושב ומוסבר. ליאם צור, יועץ משכנתאות.">', head, count=1)
+                  '<meta name="description" content="סרטוני משכנתא קצרים וברורים: מה זה ריבית פריים, שלושה מונחים שחייבים להכיר, כמה עולה חצי אחוז בריבית, 25 או 30 שנה ועוד. ליאם צור, יועץ משכנתאות.">', head, count=1)
     head = head.replace('https://liamzur.co.il/odot.html', 'https://liamzur.co.il/sirtonim.html')
     head = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="סרטוני משכנתא | ליאם צור">', head)
     head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="משכנתא בדקה: מספרים אמיתיים, מוסברים.">', head)
+    head = re.sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="סרטוני משכנתא | ליאם צור">', head)
+    head = re.sub(r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="משכנתא בדקה: מספרים אמיתיים, מוסברים.">', head)
     head = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>\s*', '', head)
     vids = sorted(VIDEOS, key=lambda v: v['date'], reverse=True)
     schema = [
@@ -246,14 +289,14 @@ def build_page():
 <section class="ui-hero">
   <div class="ui-tag">סרטונים</div>
   <h1>משכנתא <span>בדקה</span></h1>
-  <p class="ui-sub">סרטונים קצרים עם מספרים אמיתיים: כמה עולה כל החלטה במשכנתא. כל חישוב מוסבר מתחת לסרטון.</p>
+  <p class="ui-sub">סרטונים קצרים בשפה פשוטה: המונחים שצריך להכיר, וכמה עולה כל החלטה במשכנתא. מתחת לכל סרטון יש הסבר קצר.</p>
   <div class="ui-actions"><a class="ui-btn-ghost" href="#follow">לעקוב ולקבל את הסרטון הבא</a></div>
 </section>
 <main class="ui-main lz-videos-main">
 {sections}
 {follow_block()}
 </main>
-<style>.lz-video-more{{text-align:center;margin:10px 0 0;font-size:.85rem;}}.lz-video-more a{{color:var(--gold);font-weight:700;text-decoration:none;}}.lz-video-chips{{margin:0 0 22px;}}</style>
+<style>.ui-hero .ui-actions{{margin-top:22px;}}.lz-video-more{{text-align:center;margin:10px 0 0;font-size:.85rem;}}.lz-video-more a{{color:var(--gold);font-weight:700;text-decoration:none;}}.lz-video-chips{{margin:0 0 22px;}}</style>
 {script}'''
     body = body[:start] + content + body[end:]
     (ROOT / 'sirtonim.html').write_text(head + body, encoding='utf-8')
