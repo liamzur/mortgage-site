@@ -200,15 +200,15 @@ body.lz-locked{overflow:hidden}
   .lz-mbar a svg{width:16px; height:16px; fill:#C9A84C; flex:none}
   .lz-mbar .lz-mbar-tel{flex:1 1 0; min-width:46px; letter-spacing:.2px}
   .lz-mbar .lz-mbar-tel svg{transition:transform var(--lze)}
-  .lz-mbar .lz-mbar-tel span{width:88px; text-align:center; transition:opacity .4s ease .25s}
+  .lz-mbar .lz-mbar-tel span{width:96px; text-align:center; transition:opacity .4s ease .25s}
   .lz-mbar .lz-mbar-wa{width:46px}
   .lz-mbar .lz-mbar-wa svg{width:20px; height:20px}
   .lz-mbar .lz-mbar-main{width:var(--lzm); background:linear-gradient(180deg,#E3C878,#C9A84C 60%,#B8963E); color:#1A0F00!important; font-weight:700}
 
   .lz-mbar.is-small::before,.lz-mbar.is-small .lz-mbar-tel{transform:translateX(calc(-1*var(--lzs)))}
   .lz-mbar.is-small::after,.lz-mbar.is-small .lz-mbar-wa,.lz-mbar.is-small .lz-mbar-main{transform:translateX(var(--lzs))}
-  /* האייקון עובר מאמצע הכפתור הרחב (16+6+88) לאמצע העיגול */
-  .lz-mbar.is-small .lz-mbar-tel svg{transform:translateX(calc(var(--lzs) - 47px)) scale(1.2)}
+  /* האייקון עובר מאמצע הכפתור הרחב (16+6+96) לאמצע העיגול */
+  .lz-mbar.is-small .lz-mbar-tel svg{transform:translateX(calc(var(--lzs) - 51px)) scale(1.2)}
   .lz-mbar.is-small .lz-mbar-tel span{opacity:0; transition:opacity .25s ease}
   .lz-mbar.is-small .lz-mbar-sh::before{opacity:0}
   .lz-mbar.is-small .lz-mbar-sh::after{opacity:1}
@@ -222,7 +222,7 @@ body.lz-locked{overflow:hidden}
   html.lz-has-mbar body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   html.lz-has-mbar .whatsapp-float{display:none!important}
 }
-@media (max-width:360px){ .lz-mbar a{font-size:.82rem} }
+@media (max-width:360px){ .lz-mbar a{font-size:.82rem} .lz-mbar .lz-mbar-tel span{width:88px} .lz-mbar.is-small .lz-mbar-tel svg{transform:translateX(calc(var(--lzs) - 47px)) scale(1.2)} }
 @media (max-width:349px){ .lz-mbar .lz-mbar-tel span{display:none} .lz-mbar.is-small .lz-mbar-tel svg{transform:translateX(var(--lzs))} }
 @media (prefers-reduced-motion:reduce){ .lz-mbar,.lz-mbar *,.lz-mbar::before,.lz-mbar::after{transition:none!important} }
 
