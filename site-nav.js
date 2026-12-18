@@ -43,7 +43,7 @@
       if (y < 60) { bSet(false); return; }
       if (!d) return;
       bRun = (d > 0) === (bRun > 0) ? bRun + d : d;   /* distance in the current direction */
-      if (bRun > 12) bSet(true); else if (bRun < -24) bSet(false);
+      if (bRun > 48) bSet(true); else if (bRun < -48) bSet(false);
     }, { passive: true });
     mbar.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) bSet(false); });
   }
