@@ -51,7 +51,8 @@ VIDEOS = [
         'article': 'blog/maslulei-mashkanta.html',
         'article_title': 'מסלולי המשכנתא',
         'after': '<h3>פריים</h3>',
-        'also': [('blog/mashkanta-zugot-tzeirim.html', '<h2 id="sec-7">'), ('glossary.html', '<!-- CTA -->')],
+        'also': [('blog/mashkanta-zugot-tzeirim.html', '<h2 id="sec-7">'), ('glossary.html', '<!-- CTA -->'),
+                 ('faq.html', '<h2 class="faq-group" id="faq-michzur">')],
     },
     {
         'id': 'muh32tb3V0w',
@@ -63,7 +64,8 @@ VIDEOS = [
         'article': 'blog/mashkanta-ribit-klali.html',
         'article_title': 'למה כל לקוח מקבל ריבית אחרת',
         'after': '<div class="series-nav">',
-        'also': [('blog/yoetz-mashkanta.html', '<h2 id="sec-4">')],
+        'also': [('blog/yoetz-mashkanta.html', '<h2 id="sec-4">'), ('blog/mashkanta-ishur-ekroni.html', '<h2 id="sec-tokef">'),
+                 ('checklist-pgisha-babank.html', '<section class="ck-group ui-card" aria-labelledby="h-ask">')],
     },
     {
         'id': 'CBp6yBW1bkE',
@@ -76,7 +78,8 @@ VIDEOS = [
         'article': 'blog/mashkanta-ribit-keren.html',
         'article_title': 'ריבית וקרן: לאן הולך הכסף',
         'after': '<h2>למה זה חשוב לכם?</h2>',
-        'also': [('blog/mashkanta-hashvaat-bankayim.html', '<h2 id="sec-3">')],
+        'also': [('blog/mashkanta-hashvaat-bankayim.html', '<h2 id="sec-3">'), ('blog/mashkanta-michzur-2026.html', '<h2 id="sec-4">'),
+                 ('blog/mashkanta-michzur-matima.html', '<h3>2. ההכנסה שלך השתנתה')],
     },
     {
         'id': 'OClKAx2uaXA',
@@ -89,7 +92,8 @@ VIDEOS = [
         'article': 'blog/mashkanta-kitzur-shanim.html',
         'article_title': 'איך לקצר שנים מהמשכנתא',
         'after': '<h2 id="sec-3">',
-        'also': [('blog/kama-mashkanta-efshar-lekabel.html', '<h2 id="sec-5">'), ('calculator.html', '<!-- FOOTER -->')],
+        'also': [('blog/kama-mashkanta-efshar-lekabel.html', '<h2 id="sec-5">'), ('calculator.html', '<!-- FOOTER -->'),
+                 ('blog/mashkanta-michzur-bazmano.html', '<h2 id="sec-3">')],
     },
 ]
 
