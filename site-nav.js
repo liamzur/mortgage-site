@@ -260,6 +260,15 @@
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('lz-theme', next); } catch (e) {}
+    /* iPhone Safari paints the strip behind the clock from the fixed header and only re-reads it when the header comes back */
+    var hd = document.querySelector('.lz-header'), foc = document.activeElement;
+    if (hd && window.innerWidth <= 1120) {
+      hd.style.display = 'none';
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        hd.style.display = '';
+        if (hd.contains(foc)) foc.focus({ preventScroll: true });
+      }); });
+    }
     var icon = document.getElementById('themeIcon'); // legacy icon on some pages
     if (icon) icon.textContent = next === 'dark' ? '🌙' : '☀️';
     tbtn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
