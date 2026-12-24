@@ -279,10 +279,10 @@
 /* ── מדידה בהסכמה: Google Analytics ופיקסל Meta ──
    נטענים רק אם המבקר לא לחץ "דחייה" בבאנר העוגיות. לחיצה על "דחייה" עוצרת את שניהם מיד. */
 (function () {
-  var GA_ID = 'G-51X6NKF3ZR', PIXEL_ID = '1075819068226760';
+  var GA_IDS = ['G-51X6NKF3ZR', 'G-WB2R1RKXZP'], PIXEL_ID = '1075819068226760';
   function consent() { try { return localStorage.getItem('cookieConsent'); } catch (e) { return null; } }
   function stopTracking() {
-    window['ga-disable-' + GA_ID] = true;
+    GA_IDS.forEach(function (id) { window['ga-disable-' + id] = true; });
     if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied' });
     if (window.fbq) fbq('consent', 'revoke');
   }
